@@ -10,7 +10,7 @@ const shapes: Record<string,string> = {
   search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15.5 15.5 21 21',
   sort:'M3 6h12M3 12h9M3 18h6m9-8v10l-3-3m3 3 3-3',
   copy:'M9 9h11v12H9zM15 6V3H4v12h2',
-  arrow:'M4 12h16m-6-6 6 6-6 6',spark:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm9-2v6m-3-3h6',
+  arrow:'M4 12h16m-6-6 6 6-6 6',
   fields:'M9 3H7q-2 0-2 3v3q0 3-3 3 3 0 3 3v3q0 3 2 3h2m6-18h2q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-2 3h-2',
   Escrita:'m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Zm10-10 4 4M13 21h8',
   Produto:'m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7 5l9 5',
