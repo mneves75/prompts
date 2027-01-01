@@ -8,7 +8,7 @@ Chrome real em executor Linux da CI. Uma página, perfil limpo a cada visita, ca
 
 As respostas usam encodedDataLength do Chrome. A parte enviada estima linha de requisição e cabeçalhos HTTP/1.1. Não inclui negociação TLS, DNS ou retransmissões. São seis requisições por visita. A medição não descreve a infraestrutura de produção.
 
-| Mediana | Antes 390 | Depois 390 | Antes 1440 | Depois 1440 |
+| Mediana | Antes 390 | 57eff85 em 390 | Antes 1440 | 57eff85 em 1440 |
 | --- | ---: | ---: | ---: | ---: |
 | Recebidos em bytes | 54.433 | 22.565 | 54.433 | 22.565 |
 | Enviados estimados em bytes | 3.631 | 3.631 | 3.631 | 3.631 |
@@ -29,6 +29,9 @@ A parcela recebida caiu 58,5%. A estimativa total caiu 54,9%, de 58.064 para 26.
 | [30fd540](https://github.com/mneves75/prompts/actions/runs/53200891139) | Campo nativo e classificação do UI SDK. A busca normaliza cada registro uma vez. Reverter a ordem que escondia itens pessoais na segunda página. | 22.296 B |
 | [17d0a48](https://github.com/mneves75/prompts/actions/runs/53201061494) | Margens seguras e alvos de toque. Aumento aceito por acessibilidade | 22.397 B |
 | [57eff85](https://github.com/mneves75/prompts/actions/runs/53201299511) | Contraste, foco e confirmação. Aumento aceito por legibilidade | 22.565 B |
+| [d6f40ec](https://github.com/mneves75/prompts/actions/runs/53205332779) | Remoção da legenda e do ícone no destaque. Sombras neutras nos dois temas | 22.443 B |
+
+Na revisão visual d6f40ec, as seis cargas receberam 22.443 bytes cada. Somando os 3.631 bytes estimados de envio, o total foi de 26.074 bytes, queda de 55,1% em relação à referência. A mediana de prontidão foi de 436 ms em 390 px e 427 ms em 1440 px. O ensaio de links em paralelo levou 26 segundos na [CI do primeiro merge](https://github.com/mneves75/prompts/actions/runs/53202789615).
 
 ## Estabilidade e uso
 

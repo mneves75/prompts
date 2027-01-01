@@ -1,6 +1,6 @@
 {
-  "revision": "57eff8521504f3b9763fbb23acd10138fcd53c39",
-  "ci": "https://github.com/mneves75/prompts/actions/runs/53201299511",
+  "revision": "d6f40ecacb845ab2856120a2ea70b035305f4b37",
+  "ci": "https://github.com/mneves75/prompts/actions/runs/53205332779",
   "date": "2027-01-01",
   "checks": [
     {
@@ -36,7 +36,7 @@
     {
       "command": "npm run bench",
       "expected": "reduzir transferência total em pelo menos 50%",
-      "actual": "58.064 para 26.196 bytes estimados",
+      "actual": "58.064 para 26.074 bytes estimados",
       "status": "pass"
     },
     {
@@ -60,13 +60,19 @@
     {
       "command": "cccc --no-cache --min 0 src scripts tests model cloudflare.config.ts",
       "expected": "arquivos suportados analisados",
-      "actual": "17 arquivos, 216 funções, 0 erros de leitura",
+      "actual": "17 arquivos, 218 funções, 0 erros de leitura",
       "status": "pass"
     },
     {
       "command": "gitleaks git --redact",
       "expected": "nenhum segredo no histórico",
       "actual": "0 achados",
+      "status": "pass"
+    },
+    {
+      "command": "impeccable detect src/index.html --json",
+      "expected": "nenhum alerta no destaque ou nas sombras",
+      "actual": "2 alertas reproduzidos na versão anterior, 0 no código e no pacote corrigidos",
       "status": "pass"
     },
     {
