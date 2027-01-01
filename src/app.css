@@ -63,7 +63,7 @@ main { margin-left:var(--side); padding:38px clamp(26px,4vw,74px) 64px; max-widt
 input::placeholder,textarea::placeholder { color:var(--muted); opacity:.9 }
 kbd { border-radius:5px; border:1px solid var(--line); padding:0 7px; background:var(--nav); font:13px/22px monospace }
 .sort { position:relative; color:var(--ink); font-size:14px }
-.sort svg { position:absolute; left:13px; pointer-events:none }
+.sort span { position:absolute; left:13px; pointer-events:none }
 select { padding:0 12px 0 40px; height:100%; font-weight:500; border-radius:9px }
 .switch { padding:4px; gap:3px }
 .switch button,.tool,.close { width:36px; height:36px; border-radius:7px; color:var(--muted); flex:none }
