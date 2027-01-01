@@ -58,7 +58,6 @@ main { margin-left:var(--side); padding:38px clamp(26px,4vw,74px) 64px; max-widt
 .toolbar { gap:12px; margin-top:26px }
 .search,.sort,.switch { border:1px solid var(--line); border-radius:10px; height:46px; box-shadow:0 1px 3px #16295908; color:var(--muted) }
 .search { flex:1; padding:0 13px; min-width:0; gap:10px }
-ui-input { display:block; flex:1; min-width:0 }
 .search input { width:100%; height:42px; outline:0; padding:0; color:var(--ink) }
 .search:focus-within { outline:2px solid var(--accent); outline-offset:1px }
 input::placeholder,textarea::placeholder { color:var(--muted); opacity:.9 }

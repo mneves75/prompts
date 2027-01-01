@@ -2,7 +2,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta property="csp-nonce">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Biblioteca aberta de prompts em português. Pesquise por categoria, preencha modelos e organize sua coleção neste navegador.">
 <meta name="application-version" content="__VERSION__">
@@ -35,7 +34,7 @@
     <button id="try">Usar prompt <span data-icon="arrow"></span></button>
   </section>
   <div class="toolbar">
-    <div class="search"><span data-icon="search"></span><ui-input><input type="search" id="busca" aria-label="Buscar prompts" placeholder="Buscar prompts, temas ou palavras…" autocomplete="off" maxlength="120"></ui-input><kbd>/</kbd></div>
+    <div class="search"><span data-icon="search"></span><input type="search" id="busca" aria-label="Buscar prompts" placeholder="Buscar prompts…" autocomplete="off" maxlength="120"><kbd>/</kbd></div>
     <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="Ordenar prompts"><option>Em destaque</option><option>Título A–Z</option><option>Título Z–A</option><option>Categoria</option></select></label>
     <div class="switch" role="group" aria-label="Visualização"><button id="grid" aria-label="Grade" data-icon="grid" aria-pressed="true"></button><button id="list" aria-label="Lista" data-icon="list" aria-pressed="false"></button></div>
   </div>

@@ -1,4 +1,4 @@
-import '@ui-sdk/web/input'
+import { fuzzyScore } from '@ui-sdk/core/text-match'
 import { catalog, empty, fields, fill, maxBytes, normalize, sources, validate, type Change, type Prompt } from './library.ts'
 import { transact } from './store.ts'
 import { icon } from './icons.ts'
@@ -72,10 +72,12 @@ async function sync(action?: Change) {
   if (action && busy) return false
   if (action) busy = true
   try {
-    library = await transact(action)
+    const next = await transact(action)
+    const unchangedEmpty = !library.prompts.length && !library.favorites.length && !next.prompts.length && !next.favorites.length
+    library = next
     if (action) channel?.postMessage('refresh')
     $('#warning').hidden = true
-    render()
+    if (!unchangedEmpty || action) render()
     return true
   } catch (e) {
     if (action) problem(e)
@@ -157,25 +159,45 @@ function card(p: Prompt) {
   a.append(badge(p), star, h, el('p',p.summary), foot)
   return a
 }
-function render() {
-  const words = normalize(query.value.trim()).split(/\s+/)
-  const all = [...library.prompts].reverse().concat(catalog)
+const index = new WeakMap<Prompt,string>()
+function matches(p: Prompt, words: string[]) {
+  if (!words.length) return true
+  let text = index.get(p)
+  if (!text) {
+    text = normalize([p.title,p.category,p.summary,p.body].join(' '))
+    index.set(p,text)
+  }
+  return words.every(w => text.includes(w))
+}
+function results(search: string) {
+  const words = [...new Set(search.split(/\s+/).filter(Boolean))]
+  const mine = [...library.prompts].reverse()
+  const all = view === 1 ? mine : [...catalog.slice(1),catalog[0],...mine]
+  const stars = new Set(library.favorites)
   const found = all.filter(p => (!category || category === p.category)
-    && (view !== 1 || p.id.startsWith('p-')) && (view !== 2 || library.favorites.includes(p.id))
-    && (!words[0] || words.every(w => normalize([p.title,p.category,p.summary,p.body].join(' ')).includes(w))))
+    && (view !== 2 || stars.has(p.id)) && matches(p,words))
   const sort = $<HTMLSelectElement>('#sort').selectedIndex
   if (sort) found.sort((a,b) => sort === 3 ? a.category.localeCompare(b.category,'pt-BR')
     : a.title.localeCompare(b.title,'pt-BR') * (sort === 2 ? -1 : 1))
+  if (!sort && search) {
+    const scores = new Map(found.map(p => [p, fuzzyScore(normalize(p.title),search)]))
+    found.sort((a,b) => scores.get(b)! - scores.get(a)!)
+  }
+  return found
+}
+function render() {
+  const search = normalize(query.value.trim())
+  const found = results(search)
   sidebar()
   $('h1').textContent = category || views[view]
   $('#feature').hidden = !!view || !!category
   $('#count').textContent = found.length + (found.length === 1 ? ' prompt' : ' prompts')
-  $('#reset').hidden = !category && !words[0]
+  $('#reset').hidden = !category && !search
   const cards = $('#cards')
   cards.replaceChildren(...found.slice(0,limit).map(card))
   if (!found.length) {
     const box = el('div','','empty')
-    const filtered = category || words[0]
+    const filtered = category || search
     const msg = filtered ? 'Nenhum resultado para esta busca' : view === 2 ? 'Marque uma estrela para guardar um favorito' : 'Crie seu primeiro prompt'
     box.append(el('h2',msg), button(filtered ? 'Limpar filtros' : view === 2 ? 'Explorar biblioteca' : 'Novo prompt',
       () => filtered ? navigate(view) : view === 2 ? navigate(0) : editor()))
