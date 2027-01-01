@@ -43,6 +43,7 @@ function show(title: string) {
   $('#heading').textContent = title
   content.replaceChildren()
   $('#error').textContent = ''
+  $('#error').removeAttribute('data-success')
   dirty = false
   if (!panel.open) panel.showModal()
   panel.scrollTop = 0
@@ -123,7 +124,10 @@ function badge(p: Prompt) {
 async function copy(value: string) {
   try {
     await navigator.clipboard.writeText(value)
-    if (panel.open) $('#error').textContent = 'Copiado para a área de transferência.'
+    if (panel.open) {
+      $('#error').setAttribute('data-success','')
+      $('#error').textContent = 'Copiado para a área de transferência.'
+    }
     else notify('Copiado para a área de transferência.')
   } catch {
     show('Copie manualmente')
@@ -237,6 +241,7 @@ function detail(p: Prompt) {
       if (field.value.trim()) values.set(name,field.value)
       else values.delete(name)
       preview.textContent = fill(p.body, values)
+      $('#error').removeAttribute('data-success')
       $('#error').textContent = ''
     }
     label.append(field)
