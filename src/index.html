@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Biblioteca aberta de prompts em português. Pesquise por categoria, preencha modelos e organize sua coleção neste navegador.">
+<meta name="application-version" content="__VERSION__">
+<title>Prompts · Conhecendo IA</title>
+<link rel="icon" href="/marca.svg">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#busca">Ir para a busca</a>
+<header class="mobile"><button id="menu" aria-label="Abrir menu" data-icon="menu"></button><strong>Prompts</strong><button data-new aria-label="Novo prompt" data-icon="plus" class="primary"></button></header>
+<aside id="side">
+  <div class="brand"><img width="36" height="36" src="/marca.svg" alt=""><div>Prompts<small>Conhecendo IA</small></div></div>
+  <nav aria-label="Biblioteca" id="views"></nav>
+  <h2>Categorias</h2>
+  <nav aria-label="Categorias" id="categories"></nav>
+  <div class="end">
+    <button id="backup" data-icon="archive">Importar e exportar</button>
+    <button id="about" data-icon="help">Sobre e privacidade</button>
+    <button id="theme" data-icon="moon">Alternar tema</button>
+  </div>
+</aside>
+<dialog id="drawer" aria-label="Menu"><button class="close" aria-label="Fechar menu" data-icon="x"></button></dialog>
+<main>
+  <div class="title"><h1>Biblioteca</h1><button data-new data-icon="plus" class="primary">Novo prompt</button></div>
+  <section id="feature" aria-label="Destaque">
+    <div class="eyebrow" data-icon="spark">Em destaque</div>
+    <h2>Da ideia ao plano de ação</h2>
+    <p>Transforme uma ideia em um plano com etapas, prazos e critérios de sucesso.</p>
+    <button id="try">Usar prompt <span data-icon="arrow"></span></button>
+  </section>
+  <div class="toolbar">
+    <div class="search"><span data-icon="search"></span><input type="search" id="busca" aria-label="Buscar prompts" placeholder="Buscar prompts…" autocomplete="off" maxlength="120"><kbd>/</kbd></div>
+    <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="Ordenar prompts"><option>Em destaque</option><option>Título A–Z</option><option>Título Z–A</option><option>Categoria</option></select></label>
+    <div class="switch" role="group" aria-label="Visualização"><button id="grid" aria-label="Grade" data-icon="grid" aria-pressed="true"></button><button id="list" aria-label="Lista" data-icon="list" aria-pressed="false"></button></div>
+  </div>
+  <div id="summary"><span id="count" role="status"></span><button id="reset" hidden>Limpar filtros</button></div>
+  <p id="warning" role="alert" hidden></p>
+  <section id="cards" aria-label="Prompts"></section>
+  <button id="more" hidden>Mostrar mais</button>
+  <noscript>Ative o JavaScript para abrir a biblioteca e salvar seus prompts.</noscript>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+  <button class="close" data-icon="x" aria-label="Fechar"></button>
+  <h2 id="heading" tabindex="-1"></h2>
+  <div id="content"></div>
+  <p id="error" role="alert"></p>
+</dialog>
+<div id="note" role="status"></div>
+</body></html>

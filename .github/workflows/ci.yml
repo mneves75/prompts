@@ -1,0 +1,56 @@
+name: Verificar
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm audit --audit-level=high
+      - name: Conferir everystate
+        run: |
+          curl --fail --silent --show-error --max-time 45 --retry 2 -Lo "$RUNNER_TEMP/model.tgz" https://github.com/mattzcarey/everystate/releases/download/v0.4.14/everystate-linux-x64.tar.gz
+          echo "ea859928a337615de7eb28498c0788bdbe705238134728af9c25c62d435dcb6e  $RUNNER_TEMP/model.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/model.tgz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: npm run formal
+      - run: npm test
+      - run: node scripts/stress.mjs
+      - run: node scripts/touch.mjs
+      - run: node_modules/.bin/cf deploy dist --dry-run --provision=false
+      - run: npm run bench
+      - run: node scripts/links.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: chrome
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 5
+          path: |
+            .scratch/current*.png
+            .scratch/current.json
+            .scratch/stress.json
+            .scratch/links.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: site
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 5
+          path: dist/

@@ -1,0 +1,50 @@
+[
+  [
+    "plano-de-acao",
+    "Da ideia ao plano de ação",
+    "Produto",
+    "Transforme uma ideia em um plano com etapas, prazos e critérios de sucesso.",
+    "Quero tirar do papel {{ideia}}. Tenho {{recursos}} e o prazo é {{prazo}}. Antes de planejar, identifique a hipótese mais arriscada e proponha um teste barato para esta semana. Organize as etapas em uma tabela com entrega, prazo e critério de sucesso. Marque as estimativas e diga o que cortar se o prazo cair pela metade.",
+    ""
+  ],
+  [
+    "traduzir-para-ingles",
+    "Traduzir para o inglês",
+    "Escrita",
+    "Tradução natural com atenção ao tom, às expressões locais e aos termos técnicos.",
+    "Traduza {{texto}} para o inglês usado por {{público}}. Preserve nomes, números e a intenção de quem escreve. Entregue a versão final primeiro. Em seguida, explique duas escolhas em que a tradução literal soaria estranha. Se uma expressão for ambígua, ofereça alternativas com o sentido de cada uma.",
+    "English Translator and Improver"
+  ],
+  [
+    "debate",
+    "Testar um argumento",
+    "Pesquisa",
+    "Os melhores argumentos dos dois lados e a evidência que faria a decisão mudar.",
+    "Examine {{tese}}. Formule o argumento mais forte a favor e a objeção mais difícil de responder. Para cada um, diferencie premissas, inferências e evidências. Não dê o mesmo peso a evidências de qualidade diferente. Conclua com a observação que levaria cada lado a rever sua posição.",
+    "Debater"
+  ],
+  [
+    "perguntas",
+    "Aprender por perguntas",
+    "Educação",
+    "Uma conversa guiada para descobrir onde seu raciocínio precisa de ajuste.",
+    "Ajude-me a entender {{tema}}. Comece pedindo que eu explique o que já sei. Faça uma pergunta por vez e aguarde minha resposta. Ao encontrar uma contradição, proponha um caso simples para eu testar. No fim, peça que eu aplique a ideia a outro problema e aponte o que ainda falta compreender.",
+    "Socratic Method"
+  ],
+  [
+    "campanha",
+    "Criar uma campanha",
+    "Marketing",
+    "Três conceitos de campanha, com uma hipótese de público e um teste para cada um.",
+    "Proponha três caminhos para apresentar {{produto}} a {{público}} em {{canal}}. Para cada um, inclua uma frase de abertura, uma peça e a hipótese a testar. Use apenas atributos comprováveis do produto. Descreva um teste com orçamento igual por versão e quais resultados seriam inconclusivos.",
+    "Advertiser"
+  ],
+  [
+    "historia",
+    "Contar uma história curta",
+    "Escrita",
+    "Uma narrativa em três cenas com uma escolha difícil e uma consequência inesperada.",
+    "Escreva uma história para {{leitor}} em até 500 palavras. Comece com {{situação}} e faça a personagem escolher entre dois desejos incompatíveis. Construa três cenas. Na última, revele a consequência da escolha por meio de uma ação. Confira se a pista que prepara o final aparece na primeira cena.",
+    "Storyteller"
+  ]
+]
