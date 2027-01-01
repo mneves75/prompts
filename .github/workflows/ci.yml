@@ -31,6 +31,7 @@ jobs:
       - run: npm run formal
       - run: npm test
       - run: node scripts/stress.mjs
+      - run: node scripts/touch.mjs
       - run: node_modules/.bin/cf deploy dist --dry-run --provision=false
       - run: npm run bench
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -43,3 +44,10 @@ jobs:
             .scratch/current*.png
             .scratch/current.json
             .scratch/stress.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: site
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 5
+          path: dist/

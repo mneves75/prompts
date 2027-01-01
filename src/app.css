@@ -9,7 +9,7 @@ body,h1,h2,h3,p { margin:0 }
 body { background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased }
 html { scrollbar-gutter:stable; scroll-padding:16px }
 button,input,textarea,select { font:inherit; color:inherit; border:0; background:none; min-width:0 }
-button,select { cursor:pointer; touch-action:manipulation }
+button,select { cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none }
 button { padding:0; display:inline-flex; align-items:center; justify-content:center; font-weight:550; gap:9px; border-radius:9px; transition:background-color .14s,color .14s,box-shadow .14s; overflow-wrap:anywhere }
 button:disabled { cursor:wait; opacity:.65 }
 :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
@@ -111,7 +111,7 @@ pre { white-space:pre-wrap; font:inherit; background:var(--nav); border-radius:1
 :root[data-theme=dark] :is(.danger,#error,#warning) { color:#ff9b9b }
 #error:not(:empty) { margin-top:14px }
 #note:not(:empty) { position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); border-radius:10px; padding:13px 18px; background:var(--ink); color:var(--bg); width:max-content; max-width:90%; z-index:4; box-shadow:0 5px 24px #0e1f4b20; pointer-events:none }
-@media (hover:hover) {
+@media (hover:hover) and (pointer:fine) {
   #side button:hover,.tool:hover,.close:hover,.switch button:hover,.actions button:not(.primary):hover { background:var(--hover); color:var(--accent) }
   .primary:hover { background:#1943cc }
   article:hover { border-color:#9eb4fa; box-shadow:0 4px 18px #2036850c }
@@ -125,23 +125,27 @@ pre { white-space:pre-wrap; font:inherit; background:var(--nav); border-radius:1
 }
 @media (max-width:850px) {
   body>#side,.title .primary { display:none }
-  .mobile { display:flex!important; height:64px; align-items:center; justify-content:space-between; padding:0 16px; border-bottom:1px solid var(--line); font-size:19px; letter-spacing:-.6px }
+  .mobile { display:flex!important; align-items:center; justify-content:space-between; padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left)); border-bottom:1px solid var(--line); font-size:19px; letter-spacing:-.6px }
   .mobile button { width:44px; height:44px; padding:0 }
-  main { margin:0; padding:22px 20px 55px }
+  main { margin:0; padding:22px max(16px,env(safe-area-inset-right)) calc(55px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)) }
+  #drawer #side { padding:calc(28px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)) }
+  #drawer .close { top:calc(16px + env(safe-area-inset-top)) }
+  #side button,#try,.actions button,#reset,#more,.empty button { min-height:44px }
+  .search input,.sort { font-size:16px }
+  .switch { height:46px; padding:0 }
+  .switch button { width:44px; height:44px }
   .title { margin-bottom:17px }
   h1 { font-size:28px }
   .tool,.close { width:44px; height:44px }
   article>.tool { top:12px; right:8px }
 }
 @media (max-width:600px) {
-  main { padding-inline:16px }
   #feature { padding:18px; border-radius:14px; background-size:45% auto; background-position:right -14px center }
-  #feature h2 { font-size:22px; max-width:64%; margin-bottom:0 }
+  #feature h2 { font-size:22px; max-width:64%; margin-bottom:0; text-wrap:balance }
   #feature p,kbd,.switch { display:none }
-  #try { margin-top:9px; min-height:36px }
+  #try { margin-top:6px }
   .eyebrow { margin-bottom:8px }
   .toolbar { gap:9px; margin-top:18px }
-  .search input { font-size:16px }
   .sort select { width:46px; padding:0; opacity:0 }
   .sort:focus-within { outline:2px solid var(--accent) }
   #summary { height:46px }
