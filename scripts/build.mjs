@@ -12,7 +12,7 @@ for (const entry of await readdir('dist',{recursive:true,withFileTypes:true})) {
 }
 await mkdir('dist/.well-known',{recursive:true})
 await copyFile('src/security.txt','dist/.well-known/security.txt')
-await build({ entryPoints:['src/app.ts','src/app.css'], bundle:true, outdir:'dist', target:'es2022',
+await build({ entryPoints:['src/app.ts','src/app.css'], bundle:true, minify:true, outdir:'dist', target:'es2022',
   format:'esm', legalComments:'none', external:['/cover.svg'] })
 const html = await readFile('src/index.html','utf8')
 const sha = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
