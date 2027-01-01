@@ -1,19 +1,79 @@
 {
+  "revision": "57eff8521504f3b9763fbb23acd10138fcd53c39",
+  "ci": "https://github.com/mneves75/prompts/actions/runs/53201299511",
+  "date": "2027-01-01",
   "checks": [
     {
       "command": "npm test",
-      "expected": "comportamento completo e rejeição de entradas inválidas",
-      "status": "pending"
+      "expected": "suíte completa e casos negativos",
+      "actual": "12 passaram, 0 falhas",
+      "status": "pass"
     },
     {
       "command": "npm run formal",
-      "expected": "nenhuma violação no modelo finito",
-      "status": "pending"
+      "expected": "nenhuma violação nos modelos finitos",
+      "actual": "45 estados TLA-ts e 212 everystate",
+      "status": "pass"
+    },
+    {
+      "command": "node scripts/stress.mjs",
+      "expected": "sem transbordamentos",
+      "actual": "35 verificações em 5 larguras",
+      "status": "pass"
+    },
+    {
+      "command": "node scripts/touch.mjs",
+      "expected": "alvos, tema, foco e movimento reduzido",
+      "actual": "Chrome móvel emulado, 390 px",
+      "status": "pass"
+    },
+    {
+      "command": "node scripts/links.mjs",
+      "expected": "conteúdo exato e sem saltos",
+      "actual": "60 aberturas, zero deslocamentos",
+      "status": "pass"
     },
     {
       "command": "npm run bench",
-      "expected": "medianas com rede fria e deslocamentos por fluxo",
-      "status": "pending"
+      "expected": "reduzir transferência total em pelo menos 50%",
+      "actual": "58.064 para 26.196 bytes estimados",
+      "status": "pass"
+    },
+    {
+      "command": "node_modules/.bin/cf deploy dist --dry-run --provision=false",
+      "expected": "pacote válido",
+      "actual": "simulação passou, sem envio",
+      "status": "pass"
+    },
+    {
+      "command": "npm audit",
+      "expected": "sem vulnerabilidades relatadas",
+      "actual": "0",
+      "status": "pass"
+    },
+    {
+      "command": "npm audit signatures",
+      "expected": "assinaturas válidas",
+      "actual": "44 assinaturas e 28 atestações verificadas na instalação local",
+      "status": "pass"
+    },
+    {
+      "command": "cccc --no-cache --min 0 src scripts tests model cloudflare.config.ts",
+      "expected": "arquivos suportados analisados",
+      "actual": "17 arquivos, 216 funções, 0 erros de leitura",
+      "status": "pass"
+    },
+    {
+      "command": "gitleaks git --redact",
+      "expected": "nenhum segredo no histórico",
+      "actual": "0 achados",
+      "status": "pass"
+    },
+    {
+      "command": "Verificação de produção",
+      "expected": "versão, SHA, domínio, cabeçalhos e Worker ID conferidos",
+      "status": "blocked",
+      "actual": "Escopo de publicação e consulta do Worker indisponíveis no perfil local."
     }
   ]
 }
