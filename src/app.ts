@@ -72,16 +72,15 @@ async function sync(action?: Change) {
   if (action && busy) return false
   if (action) busy = true
   try {
-    const next = await transact(action)
-    const unchangedEmpty = !library.prompts.length && !library.favorites.length && !next.prompts.length && !next.favorites.length
-    library = next
+    library = await transact(action)
     if (action) channel?.postMessage('refresh')
     $('#warning').hidden = true
-    if (!unchangedEmpty || action) render()
+    render()
     return true
   } catch (e) {
     if (action) problem(e)
     else {
+      render()
       $('#warning').textContent = 'Coleção local indisponível. Confira as permissões do navegador. Os modelos públicos continuam disponíveis.'
       $('#warning').hidden = false
     }
@@ -172,7 +171,7 @@ function matches(p: Prompt, words: string[]) {
 function results(search: string) {
   const words = [...new Set(search.split(/\s+/).filter(Boolean))]
   const mine = [...library.prompts].reverse()
-  const all = view === 1 ? mine : [...catalog.slice(1),catalog[0],...mine]
+  const all = view === 1 ? mine : [...mine,...catalog.slice(1),catalog[0]]
   const stars = new Set(library.favorites)
   const found = all.filter(p => (!category || category === p.category)
     && (view !== 2 || stars.has(p.id)) && matches(p,words))
@@ -371,6 +370,6 @@ $('#theme').onclick = () => {
   try { localStorage.setItem('theme',dark ? 'light' : 'dark') } catch {}
 }
 try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? '' } catch {}
-render()
 if (location.hash) window.dispatchEvent(new HashChangeEvent('hashchange'))
-void sync()
+const fallback = window.setTimeout(render, 250)
+void sync().finally(() => clearTimeout(fallback))
