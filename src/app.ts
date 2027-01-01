@@ -212,7 +212,12 @@ function detail(p: Prompt) {
     const field = el('textarea')
     field.rows = 2
     field.maxLength = 6000
-    field.oninput = () => { values.set(name,field.value); preview.textContent = fill(p.body, values) }
+    field.oninput = () => {
+      if (field.value.trim()) values.set(name,field.value)
+      else values.delete(name)
+      preview.textContent = fill(p.body, values)
+      $('#error').textContent = ''
+    }
     label.append(field)
     inputs.append(label)
   }
@@ -230,6 +235,7 @@ function detail(p: Prompt) {
   if (sources.get(p.id)) content.append(el('small','Adaptado de “'+sources.get(p.id)+'”, prompts.chat · CC0'))
 }
 window.onhashchange = () => {
+  if (location.hash === '#busca') return
   const target = catalog.find(p => p.id === location.hash.slice(1))
   if (panel.open && dirty) return
   if (target) detail(target)
@@ -274,9 +280,9 @@ function editor(p?: Prompt, body = '') {
     if (busy) return
     const body = text.value.trim()
     const item = { id, title:title.value.trim(), category:cat.value.trim(), body, summary:body.slice(0,150) }
-    save.disabled = true
+    form.inert = true
     const ok = await sync({type:'save',before,item})
-    save.disabled = false
+    form.inert = false
     if (ok) { dirty = false; close(); navigate(1); notify('Prompt salvo neste navegador.') }
   }
   form.append(el('small','Salvo apenas neste navegador. Exporte sua coleção para manter uma cópia.'),actions)
@@ -285,9 +291,13 @@ function editor(p?: Prompt, body = '') {
 }
 document.querySelectorAll<HTMLElement>('[data-new]').forEach(b => b.onclick = () => editor())
 
-function download(format: 'json'|'md') {
-  const data = format === 'json' ? JSON.stringify(library) :
-    library.prompts.map(p => '## '+p.title+'\n\n'+p.category+'\n\n'+p.body.split('\n').map(s => '    '+s).join('\n')).join('\n\n')
+async function download(format: 'json'|'md') {
+  let saved
+  try { saved = await transact() }
+  catch (e) { problem(e); return }
+  const data = format === 'json' ? JSON.stringify(saved) :
+    saved.prompts.map(p => [p.title,p.category,'',p.body].join('\n').split(/\r\n?|\n/)
+      .map(line => '    '+line).join('\n')).join('\n\n---\n\n')
   const url = URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}))
   const a = el('a')
   a.href = url
@@ -310,9 +320,14 @@ $('#backup').onclick = () => {
   file.onchange = async () => {
     const f = file.files?.[0]
     if (!f) return
+    $('#error').textContent = ''
     try {
       if (f.size > maxBytes) throw new Error('O arquivo excede 2 MB.')
-      const data = validate(JSON.parse(await f.text()))
+      const bytes = await f.arrayBuffer()
+      let json
+      try { json = new TextDecoder('utf-8', {fatal:true}).decode(bytes) }
+      catch { throw new Error('O arquivo precisa conter texto UTF-8 válido.') }
+      const data = validate(JSON.parse(json))
       if (!file.isConnected || !confirm('Mesclar '+data.prompts.length+' prompts e '+data.favorites.length+' favoritos?')) return
       if (await sync({type:'merge',data})) { close(); navigate(1); notify('Coleção importada.') }
     } catch (e) { problem(e) }

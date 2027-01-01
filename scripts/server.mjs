@@ -10,7 +10,7 @@ export async function serve(port=0) {
     if (i > 0) headers[line.slice(0,i).trim()] = line.slice(i+2)
   }
   const types = { 'index.html':'text/html;charset=utf-8', 'app.js':'text/javascript', 'app.css':'text/css',
-    'cover.svg':'image/svg+xml','marca.svg':'image/svg+xml','version.json':'application/json' }
+    'cover.svg':'image/svg+xml','marca.svg':'image/svg+xml','version.json':'application/json','LICENSE.txt':'text/plain' }
   const files = new Map(Object.entries(types).map(([file,type]) => {
     const data = readFileSync('dist/'+file)
     return ['/'+file,{type,data,br:brotliCompressSync(data)}]
