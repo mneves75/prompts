@@ -22,6 +22,10 @@ p,small,pre { overflow-wrap:anywhere }
 p,small { color:var(--muted) }
 small { font-size:13px; line-height:1.5 }
 svg { display:block; width:19px; height:19px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round }
+[data-icon]:not(:has(svg))::before { content:""; display:block; width:19px; height:19px; flex:none }
+#try span[data-icon] { width:17px }
+#views:empty { min-height:123px }
+#categories:empty { min-height:328px }
 [hidden],.mobile { display:none!important }
 .skip { position:fixed; top:-100px; padding:12px; background:var(--bg); z-index:4 }
 .skip:focus { top:5px }
@@ -58,7 +62,7 @@ ui-input { display:block; flex:1; min-width:0 }
 .search input { width:100%; height:42px; outline:0; padding:0; color:var(--ink) }
 .search:focus-within { outline:2px solid var(--accent); outline-offset:1px }
 input::placeholder,textarea::placeholder { color:var(--muted); opacity:.9 }
-kbd { border-radius:5px; border:1px solid var(--line); padding:0 7px; background:var(--nav); font:13px/22px inherit }
+kbd { border-radius:5px; border:1px solid var(--line); padding:0 7px; background:var(--nav); font:13px/22px monospace }
 .sort { position:relative; color:var(--ink); font-size:14px }
 .sort svg { position:absolute; left:13px; pointer-events:none }
 select { padding:0 12px 0 40px; height:100%; font-weight:500; border-radius:9px }
