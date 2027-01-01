@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "command": "npm test",
+      "expected": "comportamento completo e rejeição de entradas inválidas",
+      "status": "pending"
+    },
+    {
+      "command": "npm run formal",
+      "expected": "nenhuma violação no modelo finito",
+      "status": "pending"
+    },
+    {
+      "command": "npm run bench",
+      "expected": "medianas com rede fria e deslocamentos por fluxo",
+      "status": "pending"
+    }
+  ]
+}
