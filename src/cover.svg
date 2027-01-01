@@ -9,7 +9,7 @@
  <path id="star" d="M0-15C2-4 4-2 15 0 4 2 2 4 0 15-2 4-4 2-15 0-4-2-2-4 0-15"/>
 </defs>
 <path fill="url(#grid)" mask="url(#edge)" d="M0 0h460v220H0z"/>
-<ellipse cx="245" cy="190" rx="118" ry="9" fill="#2d4da9" opacity=".21" filter="url(#blur)"/>
+<ellipse cx="245" cy="190" rx="118" ry="9" fill="#000" opacity=".12" filter="url(#blur)"/>
 <g stroke="#6986ec" stroke-width="1.1">
  <ellipse transform="rotate(-16 232 112)" cx="232" cy="112" rx="185" ry="57" stroke-dasharray="4 5"/>
  <path d="M46 163q28 30 132-4M351 58q60-15 63 12"/>
