@@ -6,7 +6,7 @@ import { catalog } from '../src/library.ts'
 const observed = []
 await mkdir('.scratch',{recursive:true})
 await browserRun(async (browser,url) => {
-  for (const width of [390,1440]) {
+  await Promise.all([390,1440].map(async width => {
     const page = await browser.newPage(width === 390 ? mobile(width) : {viewport:{width,height:960}})
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Network.enable')
@@ -32,8 +32,9 @@ await browserRun(async (browser,url) => {
     await page.waitForSelector('#note:not(:empty)',{timeout:3000})
     assert.equal(await page.locator('#panel[open]').count(),0)
     await page.context().close()
-  }
+  }))
 })
+observed.sort((a,b) => a.width-b.width)
 console.log('Modelos públicos conferidos',observed.length,'deslocamentos',observed.flatMap(r=>r.shifts).length)
 await writeFile('.scratch/links.json',JSON.stringify(observed,null,2))
 assert.equal(observed.length,catalog.length*2)
