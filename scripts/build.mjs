@@ -5,8 +5,13 @@ import { version } from 'node:process'
 import pkg from '../package.json' with {type:'json'}
 
 await mkdir('dist',{recursive:true})
-const manifest = ['index.html','app.js','app.css','marca.svg','cover.svg','_headers','version.json','LICENSE.txt']
-for (const file of await readdir('dist')) if (!manifest.includes(file)) throw Error('Arquivo inesperado em dist/')
+const manifest = ['index.html','app.js','app.css','marca.svg','cover.svg','_headers','version.json','LICENSE.txt','.well-known','.well-known/security.txt']
+for (const entry of await readdir('dist',{recursive:true,withFileTypes:true})) {
+  const path = (entry.parentPath+'/'+entry.name).slice(5)
+  if (entry.isSymbolicLink() || !manifest.includes(path)) throw Error('Arquivo inesperado em dist/')
+}
+await mkdir('dist/.well-known',{recursive:true})
+await copyFile('src/security.txt','dist/.well-known/security.txt')
 await build({ entryPoints:['src/app.ts','src/app.css'], bundle:true, outdir:'dist', target:'es2022',
   format:'esm', legalComments:'none', external:['/cover.svg'] })
 const html = await readFile('src/index.html','utf8')

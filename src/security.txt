@@ -1,0 +1,5 @@
+Contact: https://github.com/mneves75/prompts/security/advisories/new
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: pt-BR, en
+Canonical: https://prompts.conhecendoia.com.br/.well-known/security.txt
+Policy: https://github.com/mneves75/prompts/blob/main/SECURITY.md
