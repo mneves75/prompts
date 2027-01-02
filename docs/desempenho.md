@@ -44,3 +44,7 @@ Na revisão visual d6f40ec, as seis cargas receberam 22.443 bytes cada. Somando 
 Veja as [medições por execução](medicoes.json) ou use os comandos do README. As capturas e o JSON da CI ficam disponíveis por cinco dias. Não houve ensaio em telefone físico nem medição do domínio em produção.
 
 Na [execução de referência para a CI](https://github.com/mneves75/prompts/actions/runs/53201299511), abrir os links levou 50 segundos. Esse ensaio agora usa dois contextos isolados de Chrome em paralelo, um por largura. A sequência dos modelos, as verificações, a rede simulada e o tempo de observação permanecem iguais. A medição de desempenho continua em série, antes do ensaio de links.
+
+## GitHub Pages e revisão do catálogo
+
+Na [execução da versão 1.0.1](https://github.com/mneves75/prompts/actions/runs/53240213216), com os modelos revisados e o prefixo `/prompts/`, o servidor de teste entregou 22.446 bytes por carga. O navegador enviou aproximadamente 3.679 bytes. As medianas de DOMContentLoaded foram 442 ms em 390 px e 433 ms em 1440 px. Os 60 acessos diretos aos modelos não registraram deslocamentos. O conteúdo e o caminho mudaram desde o ensaio anterior. Esses números descrevem a nova referência local da CI.

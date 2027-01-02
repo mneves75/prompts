@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 1.0.1 · 2 de janeiro de 2027
+
+- Publicação manual no GitHub Pages, autorizada pelo SHA da main e condicionada à suíte completa.
+- Recursos e links compatíveis com o caminho do projeto. A página inclui uma política de segurança e omite o referenciador.
+- Revisão dos 30 modelos para priorizar dados fictícios, temas agregados e equipes. A CI verifica campos de identificação e padrões de contato no catálogo público. O compartilhamento exclui os valores preenchidos.
+
 ## 1.0.0 · 1º de janeiro de 2027
 
 Primeira versão do projeto.

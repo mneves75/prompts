@@ -1,12 +1,12 @@
 {
-  "revision": "d6f40ecacb845ab2856120a2ea70b035305f4b37",
-  "ci": "https://github.com/mneves75/prompts/actions/runs/53205332779",
-  "date": "2027-01-01",
+  "revision": "38656657eb085f5762aa4ad35a00ac329be88b29",
+  "ci": "https://github.com/mneves75/prompts/actions/runs/53240213216",
+  "date": "2027-01-02",
   "checks": [
     {
       "command": "npm test",
       "expected": "suíte completa e casos negativos",
-      "actual": "12 passaram, 0 falhas",
+      "actual": "13 passaram, 0 falhas. Inclui catálogo público e link sem dados digitados.",
       "status": "pass"
     },
     {
@@ -35,14 +35,8 @@
     },
     {
       "command": "npm run bench",
-      "expected": "reduzir transferência total em pelo menos 50%",
-      "actual": "58.064 para 26.074 bytes estimados",
-      "status": "pass"
-    },
-    {
-      "command": "node_modules/.bin/cf deploy dist --dry-run --provision=false",
-      "expected": "pacote válido",
-      "actual": "simulação passou, sem envio",
+      "expected": "até 29.032 bytes totais por visita no ensaio local",
+      "actual": "26.125 bytes estimados por visita sob /prompts/, sem deslocamentos nas seis cargas",
       "status": "pass"
     },
     {
@@ -60,7 +54,7 @@
     {
       "command": "cccc --no-cache --min 0 src scripts tests model cloudflare.config.ts",
       "expected": "arquivos suportados analisados",
-      "actual": "17 arquivos, 218 funções, 0 erros de leitura",
+      "actual": "17 arquivos, 221 funções, 0 erros de leitura",
       "status": "pass"
     },
     {
@@ -76,10 +70,10 @@
       "status": "pass"
     },
     {
-      "command": "Verificação de produção",
-      "expected": "versão, SHA, domínio, cabeçalhos e Worker ID conferidos",
-      "status": "blocked",
-      "actual": "Escopo de publicação e consulta do Worker indisponíveis no perfil local."
+      "command": "actionlint .github/workflows/ci.yml",
+      "expected": "fluxo válido",
+      "actual": "sem erros",
+      "status": "pass"
     }
   ]
 }

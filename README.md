@@ -1,10 +1,14 @@
 # Prompts · Conhecendo IA
 
+[Abrir a biblioteca](https://mneves75.github.io/prompts/)
+
 Biblioteca aberta com 30 prompts em português, organizados em oito categorias. Busque por intenção, preencha os campos de um modelo e guarde suas versões neste navegador.
 
 ![Biblioteca de prompts no Chrome, com oito categorias, campo de busca e cartões de modelos](docs/biblioteca.png)
 
 [Ver o tema escuro no celular](docs/celular.png)
+
+Use textos fictícios ou informações agregadas. A coleção do navegador e os arquivos exportados ficam fora da publicação. O link de um modelo inclui apenas seu identificador público.
 
 **Exemplo.** Pesquise `revisar publico`, abra **Revisar um texto**, informe o texto e o público, confira a prévia e use **Copiar prompt**. Para adaptar e reutilizar, escolha **Salvar como meu**. O ícone de cópia no cartão copia o modelo original. O link compartilha somente o modelo público.
 
@@ -17,7 +21,7 @@ Biblioteca aberta com 30 prompts em português, organizados em oito categorias. 
 
 ## Rodar localmente
 
-Use Node.js 26, npm e Git. Não é necessário ter conta Cloudflare nem configurar um arquivo de ambiente.
+Use Node.js 26, npm e Git. Não é necessário configurar conta de hospedagem nem arquivo de ambiente.
 
 ```sh
 git clone https://github.com/mneves75/prompts.git
@@ -41,7 +45,7 @@ Os ensaios de interface usam Google Chrome instalado. Os modelos usam TLA-ts no 
 | `npm run bench` | Medianas de rede e renderização, eventos de deslocamento e capturas em `.scratch/` |
 | `node scripts/links.mjs` | Links de modelos em duas larguras com cache desativado |
 | `npm audit` e `npm audit signatures` | Avisos conhecidos e assinaturas das dependências instaladas |
-| `node_modules/.bin/cf deploy dist --dry-run --provision=false` | Validação do pacote estático, sem publicação |
+| `node_modules/.bin/cf deploy dist --dry-run --provision=false` | Simulação opcional para Cloudflare. A produção usa GitHub Pages |
 
 ## Projeto
 
@@ -49,7 +53,7 @@ Os ensaios de interface usam Google Chrome instalado. Os modelos usam TLA-ts no 
 - [Arquitetura, estados e invariantes](docs/arquitetura.md)
 - [Medições e alterações visuais](docs/desempenho.md)
 - [Privacidade e comunicação de vulnerabilidades](SECURITY.md)
-- [Operação e publicação na Cloudflare](docs/operacao.md)
+- [Operação e publicação no GitHub Pages](docs/operacao.md)
 - [Plano e critérios](docs/plano.md), [progresso](progress.md), [evidências](tests.json) e [histórico](CHANGELOG.md)
 
 Código e ilustrações sob [MIT](LICENSE). Catálogo público sob [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). O módulo de classificação do UI SDK é distribuído sob Apache 2.0. Os dados criados no navegador pertencem a quem os criou.
