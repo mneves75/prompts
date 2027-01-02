@@ -20,7 +20,7 @@ await browserRun(async (browser,url) => {
     })
     for (const p of catalog) {
       await page.goto('about:blank')
-      await page.goto(url+'/#'+p.id)
+      await page.goto(url+'#'+p.id)
       await page.waitForSelector('#panel[open] pre',{timeout:3500})
       assert.equal(await page.textContent('#heading'),p.title)
       assert.equal(await page.textContent('pre'),p.body)
@@ -28,7 +28,7 @@ await browserRun(async (browser,url) => {
       observed.push({width,id:p.id,shifts:await page.evaluate(()=>window.shifts)})
     }
     await page.goto('about:blank')
-    await page.goto(url+'/#p-00000000-0000-4000-8000-000000000001')
+    await page.goto(url+'#p-00000000-0000-4000-8000-000000000001')
     await page.waitForSelector('#note:not(:empty)',{timeout:3000})
     assert.equal(await page.locator('#panel[open]').count(),0)
     await page.context().close()

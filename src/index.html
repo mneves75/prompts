@@ -2,19 +2,21 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Biblioteca aberta de prompts em português. Pesquise por categoria, preencha modelos e organize sua coleção neste navegador.">
 <meta name="application-version" content="__VERSION__">
 <title>Prompts · Conhecendo IA</title>
-<link rel="icon" href="/marca.svg">
-<link rel="stylesheet" href="/app.css">
-<script type="module" src="/app.js"></script>
+<link rel="icon" href="./marca.svg">
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#busca">Ir para a busca</a>
 <header class="mobile"><button id="menu" aria-label="Abrir menu" data-icon="menu"></button><strong>Prompts</strong><button data-new aria-label="Novo prompt" data-icon="plus" class="primary"></button></header>
 <aside id="side">
-  <div class="brand"><img width="36" height="36" src="/marca.svg" alt=""><div>Prompts<small>Conhecendo IA</small></div></div>
+  <div class="brand"><img width="36" height="36" src="./marca.svg" alt=""><div>Prompts<small>Conhecendo IA</small></div></div>
   <nav aria-label="Biblioteca" id="views"></nav>
   <h2>Categorias</h2>
   <nav aria-label="Categorias" id="categories"></nav>

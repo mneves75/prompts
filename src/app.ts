@@ -232,6 +232,7 @@ function detail(p: Prompt) {
   const inputs = el('div','','inputs')
   const keys = fields(p.body)
   content.append(badge(p),el('p',p.summary))
+  if (keys.length) content.append(el('small','Use exemplos fictícios ou dados agregados, sem identificar pessoas.'))
   for (const name of keys) {
     const label = el('label',name[0].toLocaleUpperCase('pt-BR') + name.slice(1))
     const field = el('textarea')
@@ -256,7 +257,7 @@ function detail(p: Prompt) {
     void copy(preview.textContent!)
   },'primary','copy')
   actions.append(copyButton,button(own ? 'Editar' : 'Salvar como meu', () => editor(p,own ? p.body : preview.textContent!)))
-  if (!own) actions.append(button('Copiar link',() => copy(location.origin+'/#'+p.id)))
+  if (!own) actions.append(button('Copiar link',() => copy(location.origin+location.pathname+'#'+p.id)))
   content.append(inputs,el('h3','Prévia'),preview,actions)
   if (sources.get(p.id)) content.append(el('small','Adaptado de “'+sources.get(p.id)+'”, prompts.chat · CC0'))
 }
@@ -311,7 +312,7 @@ function editor(p?: Prompt, body = '') {
     form.inert = false
     if (ok) { dirty = false; close(); navigate(1); notify('Prompt salvo neste navegador.') }
   }
-  form.append(el('small','Salvo apenas neste navegador. Exporte sua coleção para manter uma cópia.'),actions)
+  form.append(el('small','Salvo neste navegador. Não inclua dados pessoais. Exporte sua coleção para manter uma cópia.'),actions)
   content.append(form)
   title.focus()
 }
@@ -367,7 +368,7 @@ $('#about').onclick = () => {
   source.href = 'https://github.com/mneves75/prompts'
   content.append(el('p','Prompts · Conhecendo IA. Pesquise com / ou ⌘/Ctrl + K. Abra um modelo para preencher os campos. O ícone de cópia no cartão copia o modelo original.'),
     el('p','Seus prompts e favoritos ficam neste navegador, sem conta ou sincronização. Quem acessar este perfil poderá lê-los. Exporte antes de limpar os dados do site. Para apagar tudo, remova os dados deste site nas configurações do navegador.'),
-    el('p','Não enviamos textos a modelos de IA. O provedor da hospedagem pode processar IP e dados técnicos de acesso. Evite segredos e dados pessoais nos prompts. Confira a resposta do modelo antes de usar.'),source)
+    el('p','Não enviamos textos a modelos de IA. O GitHub Pages pode registrar IP e dados técnicos de acesso. Outros sites no mesmo domínio podem acessar o armazenamento local. Use exemplos fictícios, sem dados pessoais ou segredos.'),source)
 }
 $('#theme').onclick = () => {
   const dark = getComputedStyle(document.documentElement).colorScheme === 'dark'

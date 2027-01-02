@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   Git[Modelos e código versionados] --> Build[TypeScript e esbuild]
-  Build --> CDN[Cloudflare Static Assets]
+  Build --> CDN[GitHub Pages]
   CDN -->|HTML, CSS, JS e SVG| UI[Navegador]
   UI <-->|Transação| DB[(IndexedDB)]
   DB --> Nova[Outra aba relê a coleção]
@@ -12,7 +12,7 @@ flowchart LR
   Arquivo -->|Só JSON validado| UI
 ```
 
-A entrega pública é estática. O painel opera no documento, sem navegação para outro serviço. Só os identificadores públicos são compartilháveis como fragmentos de URL. A busca considera palavras em qualquer ordem e ignora acentos. A cópia rápida leva o modelo literal. O detalhe permite uma única passagem de substituição, sem interpretar o texto inserido como instrução de template. A página não executa o prompt.
+A entrega pública é estática em `/prompts/`. Os arquivos usam URLs relativas e os testes usam o mesmo prefixo. O painel opera no documento, sem navegação para outro serviço. Só os identificadores públicos são compartilháveis como fragmentos de URL. A busca considera palavras em qualquer ordem e ignora acentos. A cópia rápida leva o modelo literal. O detalhe permite uma única passagem de substituição, sem interpretar o texto inserido como instrução de template. A página não executa o prompt.
 
 ## Estados observáveis
 

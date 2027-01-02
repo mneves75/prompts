@@ -13,11 +13,11 @@ for (const entry of await readdir('dist',{recursive:true,withFileTypes:true})) {
 await mkdir('dist/.well-known',{recursive:true})
 await copyFile('src/security.txt','dist/.well-known/security.txt')
 await build({ entryPoints:['src/app.ts','src/app.css'], bundle:true, minify:true, outdir:'dist', target:'es2022',
-  format:'esm', legalComments:'none', external:['/cover.svg'] })
+  format:'esm', legalComments:'none', loader:{'.svg':'file'}, assetNames:'[name]' })
 const html = await readFile('src/index.html','utf8')
 const sha = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
 await writeFile('dist/index.html', html.replace('__VERSION__',pkg.version))
 await writeFile('dist/version.json', JSON.stringify({version:pkg.version,sha}))
-for (const file of ['_headers','marca.svg','cover.svg']) await copyFile('src/'+file,'dist/'+file)
+for (const file of ['_headers','marca.svg']) await copyFile('src/'+file,'dist/'+file)
 await copyFile('node_modules/@ui-sdk/core/LICENSE','dist/LICENSE.txt')
 console.log('Node',version,'·',pkg.version,sha)
