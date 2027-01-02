@@ -12,7 +12,7 @@
     "Traduzir para o inglês",
     "Escrita",
     "Tradução natural com atenção ao tom, às expressões locais e aos termos técnicos.",
-    "Traduza {{texto}} para o inglês usado por {{público}}. Preserve nomes, números e a intenção de quem escreve. Entregue a versão final primeiro. Em seguida, explique duas escolhas em que a tradução literal soaria estranha. Se uma expressão for ambígua, ofereça alternativas com o sentido de cada uma.",
+    "Traduza {{texto sem dados pessoais}} para o inglês usado por {{público}}. Preserve termos técnicos, números e a intenção de quem escreve. Entregue a versão final primeiro. Em seguida, explique duas escolhas em que a tradução literal soaria estranha. Se uma expressão for ambígua, ofereça alternativas com o sentido de cada uma.",
     "English Translator and Improver"
   ],
   [
@@ -44,7 +44,7 @@
     "Contar uma história curta",
     "Escrita",
     "Uma narrativa em três cenas com uma escolha difícil e uma consequência inesperada.",
-    "Escreva uma história para {{leitor}} em até 500 palavras. Comece com {{situação}} e faça a personagem escolher entre dois desejos incompatíveis. Construa três cenas. Na última, revele a consequência da escolha por meio de uma ação. Confira se a pista que prepara o final aparece na primeira cena.",
+    "Escreva uma história para {{público}} em até 500 palavras. Comece com {{situação fictícia}} e faça a personagem escolher entre dois desejos incompatíveis. Construa três cenas. Na última, revele a consequência da escolha por meio de uma ação. Confira se a pista que prepara o final aparece na primeira cena.",
     "Storyteller"
   ]
 ]

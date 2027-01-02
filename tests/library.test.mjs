@@ -50,3 +50,14 @@ test('campos de todos os modelos substituem dados literalmente em uma passagem',
     }
   }
 })
+
+test('o catálogo público não pede identificação nem traz contatos e documentos', () => {
+  const contact = /@[\w.-]+\.[a-z]{2,}|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|(?:\+?55[\s.-]*)?\(?\d{2}\)?[\s.-]*\d{4,5}[- .]?\d{4}\b/iu
+  const personalField = /\b(?:nome|sobrenome|cpf|rg|e-?mail|telefone|celular|contato|whatsapp|cep|endereço|nascimento|matrícula|paciente|titular)\b/iu
+  for (const example of ['teste@example.invalid','000.000.000-00','(00) 00000-0000']) assert.ok(contact.test(example))
+  for (const example of ['nome completo','seu e-mail','CPF']) assert.ok(personalField.test(example))
+  for (const p of catalog) {
+    assert.ok(!contact.test(JSON.stringify(p)), 'Possível identificador no catálogo')
+    assert.ok(!fields(p.body).some(k => personalField.test(k)), 'Campo pessoal no catálogo')
+  }
+})

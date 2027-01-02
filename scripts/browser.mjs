@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import { serve } from './server.mjs'
 
 export async function browserRun(run) {
-  const server = await serve()
+  const server = await serve(0,'/prompts/')
   let browser
   try {
     browser = await chromium.launch({channel:'chrome'})

@@ -1,15 +1,22 @@
 name: Verificar
 on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: SHA completo da main autorizado para o GitHub Pages
+        required: true
+        type: string
   pull_request:
   push:
     branches: [main]
 permissions:
   contents: read
 concurrency:
-  group: verify-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 jobs:
   check:
+    if: github.event_name != 'workflow_dispatch' || (github.ref == 'refs/heads/main' && inputs.commit == github.sha)
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -32,7 +39,6 @@ jobs:
       - run: npm test
       - run: node scripts/stress.mjs
       - run: node scripts/touch.mjs
-      - run: node_modules/.bin/cf deploy dist --dry-run --provision=false
       - run: npm run bench
       - run: node scripts/links.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -54,3 +60,23 @@ jobs:
           include-hidden-files: true
           retention-days: 5
           path: dist/
+      - name: Empacotar o site verificado
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: dist
+          include-hidden-files: true
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.commit == github.sha
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
